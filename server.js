@@ -59,10 +59,10 @@ function currentUser(req, db) {
   } catch { return null; }
 }
 function send(res, status, body) { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(body)); }
-function readBody(req) {
+function readBody(req, limit = 16 * 1024 * 1024) {
   return new Promise((resolve, reject) => {
     let body = ''; let size = 0;
-    req.on('data', chunk => { size += chunk.length; if (size > 2 * 1024 * 1024) { reject(new Error('Request is too large.')); req.destroy(); } else body += chunk; });
+    req.on('data', chunk => { size += chunk.length; if (size > limit) { reject(new Error('Request is too large.')); req.destroy(); } else body += chunk; });
     req.on('end', () => { try { resolve(body ? JSON.parse(body) : {}); } catch { reject(new Error('Invalid request data.')); } });
     req.on('error', reject);
   });
@@ -102,7 +102,10 @@ const server = http.createServer(async (req, res) => {
         const name = String(body.name || '').trim(); const email = String(body.email || '').trim().toLowerCase(); const message = String(body.message || '').trim();
         if (!name || !/^\S+@\S+\.\S+$/.test(email) || !message) return send(res, 400, { error: 'Name, email, and message are required.' });
         const submittedAt = new Date().toISOString();
-        const lead = { id: Date.now(), userId: user?.role === 'user' ? user.id : null, name, email, requestType: String(body.requestType || 'Consultation'), timeline: String(body.timeline || 'Not specified'), message, status: 'New', stage: 'Quote requested', progress: 0, statusNote: 'Project request received. We will review it shortly.', statusHistory: [{ stage: 'Quote requested', progress: 0, note: 'Project request received. We will review it shortly.', updatedAt: submittedAt }], stageUpdatedAt: submittedAt, submittedAt };
+        const attachment = body.attachment && typeof body.attachment === 'object' ? body.attachment : null;
+        if (attachment && (typeof attachment.name !== 'string' || typeof attachment.data !== 'string' || !/^data:[^;]+;base64,/.test(attachment.data))) return send(res, 400, { error: 'The attached design file is invalid.' });
+        if (attachment && attachment.data.length > 14 * 1024 * 1024) return send(res, 413, { error: 'The attached design file is too large.' });
+        const lead = { id: Date.now(), userId: user?.role === 'user' ? user.id : null, name, email, requestType: String(body.requestType || 'Consultation'), timeline: String(body.timeline || 'Not specified'), message, ...(attachment ? { attachment: { name: attachment.name.slice(0, 255), type: String(attachment.type || 'application/octet-stream').slice(0, 120), data: attachment.data } } : {}), status: 'New', stage: 'Quote requested', progress: 0, statusNote: 'Project request received. We will review it shortly.', statusHistory: [{ stage: 'Quote requested', progress: 0, note: 'Project request received. We will review it shortly.', updatedAt: submittedAt }], stageUpdatedAt: submittedAt, submittedAt };
         db.leads.unshift(lead); writeDb(db); return send(res, 201, { lead });
       }
       if (req.method === 'GET' && url.pathname === '/api/leads') { if (!requireUser(user, res)) return; const leads = (user.role === 'admin' ? db.leads : db.leads.filter(lead => lead.userId === user.id || lead.email === user.email)).map(normalizeProject); return send(res, 200, { leads }); }

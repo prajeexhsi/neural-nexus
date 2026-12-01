@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Send your 3D design and print requirements to Neural Nexus for a custom printing quote." />
+  <title>Send a 3D Print Request | NEURAL NEXUS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="theme-dark print-request-page">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="NEURAL NEXUS home"><img src="logo-horizontal.png" alt="NEURAL NEXUS — Ideas Today, Innovations Tomorrow" /></a>
+      <a class="nav-cta" href="index.html#services">Back to services</a>
+    </div>
+  </header>
+  <main class="print-request-main">
+    <div class="container print-request-layout">
+      <section class="print-request-intro">
+        <span class="launch-badge"><span class="launch-dot" aria-hidden="true"></span>3D Printing Now Available</span>
+        <p class="eyebrow">From digital design to physical part</p>
+        <h1>Send us your 3D print request</h1>
+        <p>Share your design and print requirements. We’ll review the files and contact you to discuss the print and quote.</p>
+        <div class="print-file-note"><strong>Design files</strong><span>STL, OBJ, 3MF, STEP, STP or ZIP · up to 10 MB</span></div>
+      </section>
+      <form class="print-request-form" id="printRequestForm">
+        <div class="enquiry-fields">
+          <label>Name<input name="name" autocomplete="name" required maxlength="100" /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+          <label>Material preference<select name="material"><option value="No preference">No preference</option><option>PLA</option><option>PETG</option><option>ABS</option><option>Resin</option><option>Other / please advise</option></select></label>
+          <label>Quantity<input name="quantity" type="number" min="1" max="1000" value="1" required /></label>
+          <label>Approximate size <span>(optional)</span><input name="dimensions" placeholder="e.g. 100 × 60 × 25 mm" maxlength="100" /></label>
+          <label>Color preference <span>(optional)</span><input name="color" placeholder="e.g. black, white, blue" maxlength="100" /></label>
+          <label class="enquiry-message">Upload your design<input id="designFile" name="design" type="file" accept=".stl,.obj,.3mf,.step,.stp,.zip,model/stl,application/zip" required /><small id="designFileName">Choose a 3D design file (10 MB max).</small></label>
+          <label class="enquiry-message">Print details<textarea name="details" rows="5" required maxlength="3000" placeholder="Describe what the part is for, any strength or finish requirements, and anything else we should know."></textarea></label>
+        </div>
+        <div class="enquiry-submit-row"><button class="button primary" id="printRequestSubmit" type="submit">Send Design &amp; Request</button><p class="form-status" id="printRequestStatus" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </main>
+  <script src="js/3d-printing.js"></script>
+</body>
+</html>

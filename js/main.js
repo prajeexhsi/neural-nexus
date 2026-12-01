@@ -3,8 +3,6 @@ const nav = document.querySelector('.main-nav');
 const currentYear = document.getElementById('year');
 const enquiryForm = document.getElementById('enquiryForm');
 const enquiryStatus = document.getElementById('enquiryStatus');
-const feedbackForm = document.getElementById('feedbackForm');
-const feedbackStatus = document.getElementById('feedbackStatus');
 
 if (currentYear) {
   currentYear.textContent = new Date().getFullYear();
@@ -200,7 +198,19 @@ const connectLeadForm = (form, status, messages, preparePayload = (payload) => p
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      const result = await response.json();
+      const contentType = response.headers.get('content-type') || '';
+      let result = null;
+      if (contentType.includes('application/json')) {
+        try {
+          result = await response.json();
+        } catch {
+          result = null;
+        }
+      }
+
+      if (!result) {
+        throw new Error('The submission service is unavailable. Please try again later.');
+      }
 
       if (!response.ok) {
         throw new Error(result.error || messages.error);
@@ -221,14 +231,3 @@ connectLeadForm(enquiryForm, enquiryStatus, {
   success: 'Thanks. Your enquiry has been sent.',
   error: 'Your enquiry could not be sent. Please try again.'
 });
-
-connectLeadForm(feedbackForm, feedbackStatus, {
-  sending: 'Sending your feedback...',
-  success: 'Thank you. Your feedback has been sent privately.',
-  error: 'Your feedback could not be sent. Please try again.'
-}, ({ rating, message, ...lead }) => ({
-  ...lead,
-  requestType: 'Feedback',
-  timeline: 'Not specified',
-  message: `Rating: ${rating}/5\n\nFeedback: ${message}`
-}));
