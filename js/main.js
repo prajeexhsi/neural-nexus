@@ -78,10 +78,12 @@ const revealGroups = [
   document.querySelectorAll('.project-grid > *'),
   document.querySelectorAll('.course-grid > *'),
   document.querySelectorAll('.why-grid > *'),
-  document.querySelectorAll('.project-outcome')
+  document.querySelectorAll('.project-outcome'),
+  document.querySelectorAll('main > section:not(.hero)'),
+  document.querySelectorAll('.service-category, .detail-card')
 ];
 
-if ('IntersectionObserver' in window) {
+if ('IntersectionObserver' in window && !document.body.classList.contains('service-page')) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -231,3 +233,37 @@ connectLeadForm(enquiryForm, enquiryStatus, {
   success: 'Thanks. Your enquiry has been sent.',
   error: 'Your enquiry could not be sent. Please try again.'
 });
+
+
+// Premium navigation and pointer interactions (kept lightweight and disabled for reduced motion).
+const siteHeader = document.querySelector('.site-header');
+const updateHeader = () => siteHeader?.classList.toggle('is-scrolled', window.scrollY > 20);
+updateHeader();
+window.addEventListener('scroll', updateHeader, { passive: true });
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (!motionPreference.matches && window.matchMedia('(pointer: fine)').matches) {
+  const hero = document.querySelector('.hero');
+  let pointerFrame = 0;
+  hero?.addEventListener('pointermove', (event) => {
+    if (pointerFrame) return;
+    pointerFrame = window.requestAnimationFrame(() => {
+      const bounds = hero.getBoundingClientRect();
+      hero.style.setProperty('--pointer-x', `${Math.round(((event.clientX - bounds.left) / bounds.width) * 100)}%`);
+      hero.style.setProperty('--pointer-y', `${Math.round(((event.clientY - bounds.top) / bounds.height) * 100)}%`);
+      pointerFrame = 0;
+    });
+  }, { passive: true });
+  document.querySelectorAll('.button, .nav-cta').forEach((button) => {
+    button.addEventListener('pointermove', (event) => {
+      const rect = button.getBoundingClientRect();
+      const x = (event.clientX - rect.left - rect.width / 2) / rect.width;
+      const y = (event.clientY - rect.top - rect.height / 2) / rect.height;
+      button.style.setProperty('--mag-x', `${(x * 4).toFixed(1)}px`);
+      button.style.setProperty('--mag-y', `${(y * 3).toFixed(1)}px`);
+    }, { passive: true });
+    button.addEventListener('pointerleave', () => {
+      button.style.removeProperty('--mag-x');
+      button.style.removeProperty('--mag-y');
+    });
+  });
+}

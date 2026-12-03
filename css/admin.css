@@ -73,3 +73,25 @@
         .status-history strong { color: var(--text); }
         .status-history time { color: var(--muted); font-size: 11px; }
         @media (max-width: 680px) { .summary { grid-template-columns: 1fr; } .toolbar, .topbar { align-items: stretch; flex-direction: column; } .toolbar input { max-width: none; } .upi-payment { grid-template-columns: 1fr; padding: 20px; } .upi-qr { max-width: 230px; } .stage-tracker { grid-template-columns: 1fr; gap: 8px; } .stage-step { padding: 0 0 0 26px; min-height: 22px; } .stage-step::before { top: 1px; } .stage-step:not(:last-child)::after { top: 17px; left: 6px; width: 2px; height: calc(100% - 4px); } .progress-row { grid-template-columns: 1fr; gap: 7px; } .lead-actions input { width: 100%; } }
+:root { --bg:#050b15; --panel:#0b1726; --cyan:#39bfff; --blue:#137fff; --text:#edf4ff; --muted:#9aabc0; --line:rgba(153,186,223,.18); --danger:#ff7185; }
+body { background:radial-gradient(ellipse at 15% 20%,rgba(10,91,164,.13),transparent 42%),#050b15; color:var(--text); font-family:"Manrope",sans-serif; }
+.shell { max-width:1280px; padding-top:30px; }
+.topbar { border-bottom-color:var(--line); }
+.brand { color:#f3f7ff; }
+a { color:#55c4ff; }
+.login-wrap { min-height:calc(100vh - 120px); }
+.login-card,.register-card { border-color:var(--line); border-radius:6px; background:linear-gradient(145deg,#0d1c2d,#081321); box-shadow:0 32px 90px rgba(0,0,0,.36); }
+h1 { color:#f2f7ff; font-size:32px; letter-spacing:-.04em; }
+.section-heading,.upi-payment h2,.lead h2 { color:#eef5ff; }
+.metric,.lead,.user-profile,.upi-payment { border-color:var(--line); border-radius:5px; background:#0a1421; }
+.metric b { color:#4fc3ff; }
+input,select { border-radius:4px; background:#071220; }
+input:focus,select:focus { border-color:#32b4ff; box-shadow:0 0 0 3px rgba(50,180,255,.12); }
+button { border-color:rgba(87,181,243,.55); border-radius:999px; color:#72caff; transition:background .2s,transform .2s; }
+button:hover { transform:translateY(-1px); background:rgba(0,153,255,.13); }
+button.primary { background:linear-gradient(110deg,#08a9ff,#175bff); color:#fff; }
+.eyebrow { color:#48c6ff; }
+.upi-payment { border-color:rgba(44,174,255,.42); }
+.user-profile { border-left:2px solid #1a9ef4; }
+.empty { border-radius:5px; border-color:var(--line); }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

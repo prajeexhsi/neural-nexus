@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NEURAL NEXUS | 3D Printing Now Available</title>
+    <meta name="theme-color" content="#050b15" />
+    <link rel="preload" as="image" href="assets/neural-hero.png" fetchpriority="high" />
+    <title>NEURAL NEXUS | Build. Learn. Innovate.</title>
     <meta
       name="description"
       content="NEURAL NEXUS helps students, businesses and institutions turn ideas into real technology solutions through 3D printing, projects, internships, software development, AI/ML, and practical training."
@@ -24,16 +26,15 @@
         </a>
 
         <nav class="main-nav" aria-label="Main navigation">
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#projects">Projects</a>
-          <a href="#internships">Internships</a>
-          <a href="#courses">Courses</a>
-          <a href="#contact">Contact</a>
+          <a href="index.html#top" aria-current="page">Home</a>
+          <a href="index.html#about">About</a>
+          <a href="services.html">Services</a>
+          <a href="index.html#internships">Learning</a>
+          <a href="index.html#contact">Contact</a>
         </nav>
 
         <div class="header-tools">
-          <a href="#contact" class="nav-cta">Get Started</a>
+          <a href="index.html#contact" class="nav-cta">Get Started</a>
         </div>
 
         <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
@@ -49,65 +50,32 @@
         <canvas class="neural-canvas" id="neuralCanvas" aria-hidden="true"></canvas>
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Engineering ideas into working technology</p>
-            <h1>Build. Learn. Innovate.</h1>
-            <p class="lead">
-              Turn your project idea into a clear plan, a working build, and a confident final
-              presentation with practical guidance from NEURAL NEXUS.
-            </p>
-
+            <p class="eyebrow hero-kicker"><span class="pulse-dot"></span> AI &bull; Embedded &bull; IoT &bull; Software &bull; Innovation</p>
+            <h1><span>Engineering<br class="mobile-only"> Intelligence.</span><span><br class="desktop-only"><em>Building<br class="mobile-only"> Tomorrow.</em></span></h1>
+            <p class="lead">We transform innovative ideas into intelligent technologies through AI, software engineering, embedded systems, and next-generation digital solutions.</p>
             <div class="hero-actions">
-              <a href="#projects" class="button secondary">Explore Projects</a>
-              <a href="#contact" class="button primary">Start Your Project</a>
+              <a href="#services" class="button primary">Explore Our Solutions <span aria-hidden="true">&#8594;</span></a>
+              <a href="#about" class="button secondary"><span class="play-icon" aria-hidden="true">&#9654;</span> Our Approach</a>
             </div>
-            <p class="hero-trust">AI <span>•</span> IoT <span>•</span> Embedded <span>•</span> Web <span>•</span> Mobile <span>•</span> Software</p>
+            <p class="hero-trust">Engineering today for the challenges of tomorrow.</p>
           </div>
-
           <div class="hero-visual" aria-label="Neural Nexus service overview">
-            <div class="visual-card card-main">
-              <span class="card-kicker">NEURAL NEXUS</span>
-              <h2>Learn → Build → Deploy → Grow</h2>
-              <div class="visual-pills">
-                <span>AI/ML</span>
-                <span>IoT</span>
-                <span>Web</span>
-                <span>Embedded</span>
-              </div>
-            </div>
-            <div class="visual-card card-small">
-              <strong>Academic Technology</strong>
-              <span>AI • IoT • Web • Research</span>
-            </div>
-            <div class="visual-card card-small alt">
-              <strong>Software Development</strong>
-              <span>Web • Apps • Automation</span>
-            </div>
+            <div class="visual-card card-main"><span class="card-kicker">NEURAL NEXUS</span><h2>Learn &rarr; Build &rarr; Deploy &rarr; Grow</h2><div class="visual-pills"><span>AI/ML</span><span>IoT</span><span>Web</span><span>Embedded</span></div></div>
+            <div class="visual-card card-small"><strong>Academic Technology</strong><span>AI &bull; IoT &bull; Web &bull; Research</span></div>
+            <div class="visual-card card-small alt"><strong>Software Development</strong><span>Web &bull; Apps &bull; Automation</span></div>
           </div>
         </div>
-
         <div class="stats-strip">
           <div class="container stats-grid">
-            <div class="stat-item">
-              <strong>Project Planning</strong>
-              <span>Scope your idea with a clear path</span>
-            </div>
-            <div class="stat-item">
-              <strong>Guided Builds</strong>
-              <span>Learn while making practical progress</span>
-            </div>
-            <div class="stat-item">
-              <strong>Technical Mentoring</strong>
-              <span>Get support as the project develops</span>
-            </div>
-            <div class="stat-item">
-              <strong>Presentation Support</strong>
-              <span>Prepare your final project showcase</span>
-            </div>
+            <div class="stat-item"><span class="stat-mark">&#9671;</span><div><strong>Build with purpose</strong><span>Projects grounded in real use</span></div></div>
+            <div class="stat-item"><span class="stat-mark">&#8984;</span><div><strong>Learn by doing</strong><span>Practical engineering guidance</span></div></div>
+            <div class="stat-item"><span class="stat-mark">&#10038;</span><div><strong>Across disciplines</strong><span>AI &bull; Software &bull; Embedded &bull; IoT</span></div></div>
           </div>
+          <a href="#about" class="hero-scroll" aria-label="Scroll to about Neural Nexus"><span></span><small>Scroll to explore</small><b aria-hidden="true">&#8595;</b></a>
         </div>
       </section>
 
-      <section class="path-cta" id="about">
+      <section class="path-cta">
         <div class="container path-grid">
           <article class="path-card student">
             <div class="path-icon">🎓</div>
@@ -122,7 +90,7 @@
         </div>
       </section>
 
-      <section class="info-section section-light">
+      <section class="info-section section-light" id="about">
         <div class="container split-layout">
           <div class="section-heading">
             <p class="eyebrow dark">About NEURAL NEXUS</p>
@@ -159,113 +127,47 @@
         </div>
       </section>
 
+      <section class="founder-section" aria-labelledby="founder-name">
+        <div class="container founder-profile">
+          <div class="founder-photo-wrap">
+            <img class="founder-photo" src="assets/founder-prajeesh.png" alt="Prajeesh S, Founder, CEO and Managing Director of NEURAL NEXUS" width="1122" height="1402" loading="lazy" decoding="async" />
+          </div>
+          <div class="founder-copy">
+            <p class="eyebrow">Leadership</p>
+            <h2 id="founder-name">Prajeesh S</h2>
+            <p class="founder-role">Founder, CEO &amp; Managing Director</p>
+            <p class="founder-bio">Leading Neural Nexus with a vision for innovation, technological excellence, and intelligent solutions.</p>
+            <span class="founder-signature" aria-hidden="true">NEURAL NEXUS <i>&middot;</i> LEADERSHIP</span>
+          </div>
+        </div>
+        <div class="container founder-profile director-profile">
+          <div class="founder-photo-wrap">
+            <img class="founder-photo" src="assets/director-devu.png" alt="Devu S, Technical Director at NEURAL NEXUS" width="1122" height="1402" loading="lazy" decoding="async" />
+          </div>
+          <div class="founder-copy">
+            <p class="eyebrow">Engineering leadership</p>
+            <h2 id="technical-director-name">Devu S</h2>
+            <p class="founder-role">Technical Director</p>
+            <p class="founder-bio">Driving technical innovation and overseeing engineering development at Neural Nexus.</p>
+            <span class="founder-signature" aria-hidden="true">NEURAL NEXUS <i>&middot;</i> ENGINEERING</span>
+          </div>
+        </div>
+      </section>
+
       <section class="services-section section-space" id="services">
         <div class="container">
           <div class="section-heading centered">
             <p class="eyebrow dark">What We Do</p>
-            <h2>Practical technology support for every stage</h2>
+            <h2>Technology support, clearly organized</h2>
+            <p>Choose a service area to see how we can help with your idea, team, or business.</p>
           </div>
-
-          <div class="services-grid">
-            <article class="service-card project-service">
-              <div class="service-icon" aria-hidden="true">🤖</div>
-              <h3>AI &amp; Machine Learning</h3>
-              <p>We develop intelligent AI/ML solutions for automation, prediction, classification, computer vision, and real-world applications.</p>
-              <a href="#projects">View Projects →</a>
-            </article>
-
-            <article class="service-card project-service">
-              <div class="service-icon" aria-hidden="true">👁️</div>
-              <h3>Computer Vision</h3>
-              <p>AI-powered image and video solutions including object detection, face recognition, OCR, tracking, monitoring, and analysis.</p>
-              <a href="#projects">View Projects →</a>
-            </article>
-
-            <article class="service-card project-service">
-              <div class="service-icon" aria-hidden="true">🌐</div>
-              <h3>Web &amp; Software Development</h3>
-              <p>We build modern, responsive web applications, dashboards, admin portals, APIs, and custom software solutions.</p>
-              <a href="#contact">Discuss a Build →</a>
-            </article>
-
-            <article class="service-card project-service">
-              <div class="service-icon" aria-hidden="true">📱</div>
-              <h3>Mobile App Development</h3>
-              <p>Custom Android and cross-platform applications designed for academic, business, and real-world use cases.</p>
-              <a href="#contact">Discuss a Build →</a>
-            </article>
-
-            <article class="service-card project-service">
-              <div class="service-icon" aria-hidden="true">🔌</div>
-              <h3>IoT &amp; Embedded Systems</h3>
-              <p>We develop smart hardware solutions using sensors, ESP8266 and ESP32 microcontrollers, Raspberry Pi, automation, and cloud connectivity.</p>
-              <a href="#projects">View Projects →</a>
-            </article>
-
-            <article class="service-card project-service">
-              <div class="service-icon" aria-hidden="true">🏠</div>
-              <h3>AI Home Automation</h3>
-              <p>Smart home systems for lighting, climate, access, security, and energy management using connected devices and intelligent routines.</p>
-              <a href="#contact">Discuss a Build →</a>
-            </article>
-
-            <article class="service-card project-service">
-              <div class="service-icon" aria-hidden="true">📹</div>
-              <h3>CCTV Installation</h3>
-              <p>Professional CCTV planning and installation with camera placement, remote monitoring, recording systems, and secure network setup.</p>
-              <a href="#contact">Request a Consultation →</a>
-            </article>
-
-            <article class="service-card project-service">
-              <div class="service-icon" aria-hidden="true">🖨️</div>
-              <span class="launch-badge service-launch"><span class="launch-dot" aria-hidden="true"></span>Now Available</span>
-              <h3>3D Printing</h3>
-              <p>Our 3D printing service is now launched. Get custom prints for prototypes, enclosures, replacement parts, educational models, and product concepts.</p>
-              <a href="3d-printing.html">Send Your Design →</a>
-            </article>
-
-            <article class="service-card project-service">
-              <div class="service-icon" aria-hidden="true">🏭</div>
-              <h3>Industrial &amp; Automation Solutions</h3>
-              <p>AI, IoT, and automation solutions for monitoring, predictive maintenance, safety, energy management, and process optimization.</p>
-              <a href="#contact">Discuss a Solution →</a>
-            </article>
-
-            <article class="service-card project-service">
-              <div class="service-icon" aria-hidden="true">🎓</div>
-              <h3>Academic &amp; Final-Year Projects</h3>
-              <p>Minor, major, and IEEE-oriented projects for students with development support, documentation, testing, and project guidance.</p>
-              <a href="#student-project">Explore Project Support →</a>
-            </article>
-
-            <article class="service-card project-service">
-              <div class="service-icon" aria-hidden="true">🗺️</div>
-              <h3>AI + GIS Solutions</h3>
-              <p>Location-based applications combining AI, mapping, geospatial data, and real-time dashboards for disaster management, infrastructure, agriculture, and smart-city applications.</p>
-              <a href="#projects">View Projects →</a>
-            </article>
-
-            <article class="service-card project-service">
-              <div class="service-icon" aria-hidden="true">🔐</div>
-              <h3>Cybersecurity &amp; Intelligent Security</h3>
-              <p>AI-assisted solutions for threat detection, phishing analysis, security monitoring, and cybersecurity research projects.</p>
-              <a href="#projects">View Projects →</a>
-            </article>
-
-            <article class="service-card project-service">
-              <div class="service-icon" aria-hidden="true">📊</div>
-              <h3>Data Science &amp; Analytics</h3>
-              <p>We transform data into useful insights through analytics dashboards, visualization, reporting, and predictive models.</p>
-              <a href="#projects">View Projects →</a>
-            </article>
-
-            <article class="service-card project-service">
-              <div class="service-icon" aria-hidden="true">💡</div>
-              <h3>Research &amp; Prototype Development</h3>
-              <p>From concept to working prototype, we help turn innovative ideas into functional AI, IoT, software, and hardware solutions.</p>
-              <a href="#contact">Discuss Your Idea →</a>
-            </article>
+          <div class="service-categories">
+            <a class="service-category" href="ai-services.html"><span class="category-number">01</span><span><strong>AI &amp; Data</strong><small>Machine learning, vision, analytics, GIS and security</small></span><span class="category-arrow" aria-hidden="true">&#8599;</span></a>
+            <a class="service-category" href="software-services.html"><span class="category-number">02</span><span><strong>Software &amp; Digital</strong><small>Websites, apps, custom software and academic projects</small></span><span class="category-arrow" aria-hidden="true">&#8599;</span></a>
+            <a class="service-category" href="hardware-services.html"><span class="category-number">03</span><span><strong>Hardware &amp; Automation</strong><small>IoT, embedded systems, smart homes and CCTV</small></span><span class="category-arrow" aria-hidden="true">&#8599;</span></a>
+            <a class="service-category" href="prototyping-services.html"><span class="category-number">04</span><span><strong>Prototyping &amp; 3D Printing</strong><small>Industrial solutions, prototypes and custom 3D prints</small></span><span class="category-arrow" aria-hidden="true">&#8599;</span></a>
           </div>
+          <div class="services-browse"><a class="button primary" href="services.html">Browse all services</a></div>
         </div>
       </section>
 
@@ -292,202 +194,6 @@
             <strong>NEURAL NEXUS</strong>
             <span class="outcome-arrow" aria-hidden="true">→</span>
             <span>Working Project</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="projects-section section-space" id="projects">
-        <div class="container">
-          <div class="section-heading centered">
-            <p class="eyebrow dark">Featured Projects</p>
-            <h2>Technology that creates real impact</h2>
-          </div>
-
-          <div class="project-filters" role="group" aria-label="Filter projects by category">
-            <button class="project-filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-            <button class="project-filter" type="button" data-filter="iot" aria-pressed="false">IoT</button>
-            <button class="project-filter" type="button" data-filter="data" aria-pressed="false">Data</button>
-            <button class="project-filter" type="button" data-filter="robotics" aria-pressed="false">Robotics</button>
-          </div>
-
-          <p class="filter-empty" id="projectFilterStatus" role="status" aria-live="polite" hidden>No showcased project is listed in this category yet.</p>
-
-          <div class="project-grid" id="projectGrid">
-            <article class="project-card" data-categories="iot">
-              <div class="project-visual iot">🅿️</div>
-              <div class="project-body">
-                <h3>Smart Parking System</h3>
-                <p>IoT-enabled parking solution with real-time space detection and mobile app integration.</p>
-                <span>IoT • Embedded • ESP8266</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select Smart Parking System" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="iot">
-              <div class="project-visual home">🏠</div>
-              <div class="project-body">
-                <h3>AI Home Automation</h3>
-                <p>AI-powered home control for lighting, climate, access, energy monitoring, and personalized automation routines.</p>
-                <span>IoT • ESP8266 • AI • Automation</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select AI Home Automation" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="data">
-              <div class="project-visual data">🌍</div>
-              <div class="project-body">
-                <h3>Environment Monitoring</h3>
-                <p>Multi-sensor environmental monitoring for air quality, pollution, and climate tracking.</p>
-                <span>Sensors • ESP8266 • Data Analytics</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select Environment Monitoring" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="robotics">
-              <div class="project-visual robot">🤖</div>
-              <div class="project-body">
-                <h3>Line Follower Robot</h3>
-                <p>Autonomous robot system with sensor fusion and adaptive path correction algorithms.</p>
-                <span>Robotics • CV • Control</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select Line Follower Robot" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="iot data">
-              <div class="project-visual iot">🌡️</div>
-              <div class="project-body">
-                <h3>Weather Station Network</h3>
-                <p>Distributed weather monitoring with cloud sync and predictive analytics integration.</p>
-                <span>IoT • ESP8266 • Cloud • API</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select Weather Station Network" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="robotics">
-              <div class="project-visual robot">AI</div>
-              <div class="project-body">
-                <h3>AI Autonomous Robotic Vehicle</h3>
-                <p>Vision-guided robotic vehicle with autonomous navigation, obstacle detection, and real-time sensor fusion.</p>
-                <span>AI • Robotics • Computer Vision</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select AI Autonomous Robotic Vehicle" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="data">
-              <div class="project-visual wildlife">AI</div>
-              <div class="project-body">
-                <h3>Wild Animal Detection</h3>
-                <p>Computer vision system for detecting and classifying wildlife from camera feeds.</p>
-                <span>AI • Computer Vision • Monitoring</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select Wild Animal Detection" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="robotics">
-              <div class="project-visual robot">ARM</div>
-              <div class="project-body">
-                <h3>Robotic Arm</h3>
-                <p>Programmable multi-axis robotic arm for pick-and-place and automation tasks.</p>
-                <span>Robotics • Embedded • Automation</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select Robotic Arm" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="data">
-              <div class="project-visual data">ID</div>
-              <div class="project-body">
-                <h3>Smart Attendance System</h3>
-                <p>Digital attendance tracking with secure identification and real-time reporting.</p>
-                <span>AI • Web App • Database</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select Smart Attendance System" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="data">
-              <div class="project-visual medical">AI</div>
-              <div class="project-body">
-                <h3>Dental AI</h3>
-                <p>AI-assisted dental image analysis for preliminary review and organized case records.</p>
-                <span>AI • Medical Imaging • Analytics</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select Dental AI" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="data">
-              <div class="project-visual flood">🌊</div>
-              <div class="project-body">
-                <h3>Post-Flood Damage Assessment</h3>
-                <p>AI-powered flood damage detection and severity assessment using computer vision and GIS mapping.</p>
-                <span>AI • Computer Vision • GIS</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select Post-Flood Damage Assessment" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="data">
-              <div class="project-visual security">🔒</div>
-              <div class="project-body">
-                <h3>AI-Based Multi-Modal Phishing &amp; Threat Detection</h3>
-                <p>Security platform that analyzes URLs and multiple indicators to detect phishing and malicious activity.</p>
-                <span>AI • Security • NLP</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select AI-Based Multi-Modal Phishing and Threat Detection" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="data">
-              <div class="project-visual wildlife">🦉</div>
-              <div class="project-body">
-                <h3>AI-Based Smart Wildlife Detection &amp; Alert System</h3>
-                <p>Wildlife detection and alert system using computer vision to identify animals from images and camera feeds.</p>
-                <span>AI • Computer Vision • Monitoring</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select AI-Based Smart Wildlife Detection and Alert System" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="data">
-              <div class="project-visual attendance">✅</div>
-              <div class="project-body">
-                <h3>AI-Based Attendance &amp; Face Verification System</h3>
-                <p>Face verification and digital attendance system for automated student attendance tracking and reporting.</p>
-                <span>AI • Face Recognition • Automation</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select AI-Based Attendance and Face Verification System" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="data">
-              <div class="project-visual education">📚</div>
-              <div class="project-body">
-                <h3>DSA Practice Platform</h3>
-                <p>Interactive learning platform for practicing Data Structures and Algorithms with performance tracking.</p>
-                <span>Education • React • API</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select DSA Practice Platform" aria-pressed="false">Select project</button>
-              </div>
-            </article>
-
-            <article class="project-card" data-categories="iot robotics">
-              <div class="project-visual student-project">🚀</div>
-              <div class="project-body">
-                <h3>AI &amp; IoT Student Project Solutions</h3>
-                <p>Academic project development for minor, major, and IEEE-based solutions in AI, IoT, embedded systems, and web development.</p>
-                <span>AI • IoT • Academic</span>
-                <a href="#contact">View case study</a>
-                <button class="project-select" type="button" aria-label="Select AI and IoT Student Project Solutions" aria-pressed="false">Select project</button>
-              </div>
-            </article>
           </div>
         </div>
       </section>
@@ -756,67 +462,9 @@
         </div>
       </section>
 
-      <section class="cta-section section-space" id="contact">
-        <div class="container cta-box">
-          <div class="enquiry-layout">
-            <div class="enquiry-copy">
-              <p class="eyebrow">Project Consultation</p>
-              <h2>Have a Project Idea? Let’s Build It.</h2>
-              <p>
-                Share your idea and get in touch with NEURAL NEXUS to discuss a practical next step.
-              </p>
-              <div class="ctaButtons">
-                <a href="https://wa.me/919567088095?text=Hi%20NEURAL%20NEXUS%2C%20I%20have%20a%20project%20idea." class="button primary" target="_blank" rel="noreferrer">Get Project Consultation →</a>
-                <a href="#courses" class="button secondary">Explore Courses</a>
-              </div>
-            </div>
-
-            <form class="enquiry-form" id="enquiryForm">
-              <div class="enquiry-fields">
-                <label>
-                  Name
-                  <input name="name" type="text" autocomplete="name" required />
-                </label>
-                <label>
-                  Email
-                  <input name="email" type="email" autocomplete="email" required />
-                </label>
-                <label>
-                  I’m interested in
-                  <select name="requestType">
-                    <option>Project development</option>
-                    <option>Internship</option>
-                    <option>Course or training</option>
-                    <option>Business software</option>
-                    <option>Other enquiry</option>
-                  </select>
-                </label>
-                <label>
-                  Expected timeline
-                  <select name="timeline">
-                    <option>Not specified</option>
-                    <option>Within 1 week</option>
-                    <option>Within 1 month</option>
-                    <option>Within 3 months</option>
-                    <option>Just exploring</option>
-                  </select>
-                </label>
-                <label class="enquiry-message">
-                  Your enquiry
-                  <textarea name="message" rows="4" required></textarea>
-                </label>
-              </div>
-              <div class="enquiry-submit-row">
-                <button class="button primary" type="submit">Send Enquiry</button>
-                <p class="form-status" id="enquiryStatus" role="status" aria-live="polite"></p>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" id="contact">
       <div class="container footer-grid">
         <div>
           <a href="#top" class="brand footer-brand">
@@ -829,8 +477,7 @@
           <h3>Explore</h3>
           <ul>
             <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#projects">Projects</a></li>
+            <li><a href="services.html">Services</a></li>
             <li><a href="#internships">Internships</a></li>
             <li><a href="#courses">Courses</a></li>
           </ul>
